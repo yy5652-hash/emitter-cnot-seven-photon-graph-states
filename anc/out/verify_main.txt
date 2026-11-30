@@ -1,0 +1,52 @@
+== protocols/row92_order1234567.txt
+   emission order 1234567; charged emitter-emitter gates: 4; measurements: 3; Hadamards: 23
+   branch 000: probability 1/8; photons = Z[56] |G>  OK
+   branch 001: probability 1/8; photons = Z[6] |G>  OK
+   branch 010: probability 1/8; photons = Z[567] |G>  OK
+   branch 011: probability 1/8; photons = Z[67] |G>  OK
+   branch 100: probability 1/8; photons = Z[12356] |G>  OK
+   branch 101: probability 1/8; photons = Z[1236] |G>  OK
+   branch 110: probability 1/8; photons = Z[123567] |G>  OK
+   branch 111: probability 1/8; photons = Z[12367] |G>  OK
+   total probability of verified branches: 1
+   correction affine in outcomes: Z[56] always, plus Z[123] if m1=1, Z[7] if m2=1, Z[5] if m3=1
+   VERDICT: VERIFIED
+== protocols/row92_order1234756.txt
+   emission order 1234756; charged emitter-emitter gates: 4; measurements: 3; Hadamards: 23
+   branch 000: probability 1/8; photons = Z[56] |G>  OK
+   branch 001: probability 1/8; photons = Z[6] |G>  OK
+   branch 010: probability 1/8; photons = Z[567] |G>  OK
+   branch 011: probability 1/8; photons = Z[67] |G>  OK
+   branch 100: probability 1/8; photons = Z[12356] |G>  OK
+   branch 101: probability 1/8; photons = Z[1236] |G>  OK
+   branch 110: probability 1/8; photons = Z[123567] |G>  OK
+   branch 111: probability 1/8; photons = Z[12367] |G>  OK
+   total probability of verified branches: 1
+   correction affine in outcomes: Z[56] always, plus Z[123] if m1=1, Z[7] if m2=1, Z[5] if m3=1
+   VERDICT: VERIFIED
+== protocols/row73_order1234567.txt
+   emission order 1234567; charged emitter-emitter gates: 4; measurements: 3; Hadamards: 22
+   branch 000: probability 1/8; photons = Z[57] |G>  OK
+   branch 001: probability 1/8; photons = Z[5] |G>  OK
+   branch 010: probability 1/8; photons = Z[4567] |G>  OK
+   branch 011: probability 1/8; photons = Z[456] |G>  OK
+   branch 100: probability 1/8; photons = Z[1] |G>  OK
+   branch 101: probability 1/8; photons = Z[17] |G>  OK
+   branch 110: probability 1/8; photons = Z[146] |G>  OK
+   branch 111: probability 1/8; photons = Z[1467] |G>  OK
+   total probability of verified branches: 1
+   correction affine in outcomes: Z[57] always, plus Z[157] if m1=1, Z[46] if m2=1, Z[7] if m3=1
+   VERDICT: VERIFIED
+== protocols/round4_stated_row92_order1234756.txt
+   emission order 1234756; charged emitter-emitter gates: 4; measurements: 3; Hadamards: 16
+   branch 000: probability 1/8; photons = Z[-] |G>  OK
+   branch 001: probability 1/8; photons = Z[-] |G>  OK
+   branch 010: probability 1/8; photons = Z[-] |G>  OK
+   branch 011: probability 1/8; photons = Z[-] |G>  OK
+   branch 100: probability 1/8; photons = Z[-] |G>  OK
+   branch 101: probability 1/8; photons = Z[-] |G>  OK
+   branch 110: probability 1/8; photons = Z[-] |G>  OK
+   branch 111: probability 1/8; photons = Z[-] |G>  OK
+   total probability of verified branches: 1
+   correction affine in outcomes: Z[-] always, plus Z[-] if m1=1, Z[-] if m2=1, Z[-] if m3=1
+   VERDICT: VERIFIED

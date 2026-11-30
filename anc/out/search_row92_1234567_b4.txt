@@ -1,0 +1,16 @@
+# edges 13 15 16 24 25 26 27 34 36 37 45 57 order 1234567 budget 4 nodes 38299 memo 23671
+E a 1 X -
+E b 2 X -
+E c 3 X -
+CZ a b Z Z
+CZ a c X Y
+CZ b c X Z
+CZ a b Y Y
+E b 4 X H
+E c 5 Z -
+E a 6 Z H
+E b 7 Z -
+M a Y
+M b X
+M c X
+END

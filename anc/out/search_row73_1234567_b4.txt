@@ -1,0 +1,17 @@
+# progress nodes 200000 memo 121716 maxrss_MB 90
+# edges 13 14 15 16 17 23 27 34 37 45 56 67 order 1234567 budget 4 nodes 207502 memo 126046
+E a 1 X -
+E b 2 X -
+E c 3 X -
+CZ a b X Z
+CZ b c Z Y
+E b 4 Y -
+E a 5 Y HS
+E b 6 Z H
+E c 7 X -
+CZ a b Z Z
+M b Y
+CZ a c Z X
+M a X
+M c Z
+END

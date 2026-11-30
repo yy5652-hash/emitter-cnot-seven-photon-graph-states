@@ -1,0 +1,15 @@
+E a 1 X -
+E b 2 X -
+E c 3 X -
+CZ a b Z X
+CZ a c X Z
+E a 4 Y HS
+E b 5 X H
+E a 6 Z -
+E c 7 X H
+CZ a b Z Y
+M a Y
+CZ b c Z Z
+M b X
+M c X
+END

@@ -1,0 +1,28 @@
+archive sha256 9504cf00b6c0f230d011faff78f94ff8086b115a4ba2f24666dd1ff9c3ba2a49
+fields n, prune, tryLC = 7 0 1
+row 92: edges 13 15 16 24 25 26 27 34 36 37 45 57  matches stated edges: True; CNOTs=7 CNOTs_Opt=5 ne=3
+row 73: edges 13 14 15 16 17 23 27 34 37 45 56 67  matches stated edges: True; CNOTs=8 CNOTs_Opt=5 ne=3
+
+## stored emitter counts versus prefix cut rank of the natural order
+rows with ne = max prefix cut rank of 1234567: 2000/2000; of the control order 3617254: 1451/2000
+
+## row 92: cut ranks
+triples of cut rank < 3: ['147', '247', '347', '457', '467'] ranks [2]
+low triples == triples containing {4,7}: True
+max prefix cut rank over all 5040 orders: {3: 5040}
+prefix profile of 1234567: [0, 1, 2, 3, 3, 2, 1, 0]
+G-7: cut ranks of singletons {1}, of all 15 pairs {2}, of all 20 triples {3}
+<0|_7 |G> equals |G-7> amplitude by amplitude: True
+cut ranks of the 21 pairs of G: {'47': 1} (all others 2)
+photons 4 and 7 are non-adjacent twins: True
+
+## row 73: cut ranks for the archived order 1234567
+prefix profile of 1234567: [0, 1, 2, 3, 3, 2, 1, 0]
+cut ranks of all 21 pairs: {2}
+cyclic orders (720) with NO contiguous triple of cut rank 3: 0
+
+## archive census (relabelling, and relabelling + local complementation)
+rows isomorphic to row 73: 46(Opt=4,ne=3), 73(Opt=5,ne=3), 109(Opt=4,ne=3), 953(Opt=4,ne=3), 1199(Opt=5,ne=3), 1914(Opt=5,ne=3)
+  labelled LC orbit size 1096; 114 archive rows LC+relabel equivalent to row 73; histogram of CNOTs_Opt: {4: 58, 5: 56}
+rows isomorphic to row 92: 92(Opt=5,ne=3)
+  labelled LC orbit size 528; archive rows LC+relabel equivalent to row 92: 92(Opt=5,ne=3), 174(Opt=5,ne=3), 179(Opt=5,ne=3), 299(Opt=5,ne=3), 379(Opt=5,ne=3), 875(Opt=5,ne=3), 1073(Opt=5,ne=3), 1589(Opt=5,ne=3), 1908(Opt=5,ne=3), 1917(Opt=5,ne=3), 1988(Opt=5,ne=3)

@@ -1,0 +1,14 @@
+# progress nodes 200000 memo 113334 maxrss_MB 84
+# progress nodes 400000 memo 209681 maxrss_MB 115
+# progress nodes 600000 memo 300165 maxrss_MB 173
+# progress nodes 800000 memo 380472 maxrss_MB 178
+# progress nodes 1000000 memo 457189 maxrss_MB 202
+# progress nodes 1200000 memo 532212 maxrss_MB 225
+# progress nodes 1400000 memo 602193 maxrss_MB 289
+# progress nodes 1600000 memo 669317 maxrss_MB 289
+# progress nodes 1800000 memo 724267 maxrss_MB 393
+# progress nodes 2000000 memo 792373 maxrss_MB 444
+# progress nodes 2200000 memo 853343 maxrss_MB 476
+# progress nodes 2400000 memo 910922 maxrss_MB 476
+# progress nodes 2600000 memo 962454 maxrss_MB 476
+# STOPPED by hand at 00:37Z before completion (consistency check only; inconclusive)

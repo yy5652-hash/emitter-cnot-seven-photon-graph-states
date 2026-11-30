@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\usepackage{url}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}_2}
+
+\title{Four emitter--emitter CNOTs suffice where a published optimizer archive records five:\\ two seven-photon graph states}
+\author{Yi Yu \\ New York University}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Takou, Barnes and Economou released an optimizer for emitter-based generation of photonic graph states, together with an archive of 2000 random seven-photon graphs and the optimized number of emitter--emitter CNOT gates found for each (their Fig.~3). We look at two archived graphs, rows 92 and 73. Both are stored with three emitters and an optimized count of five CNOTs (raw counts seven and eight). For each we give an explicit protocol with three emitters, the archived emission order $1,\dots,7$ and four emitter--emitter CNOTs. We check it exactly, branch by branch, with Gaussian-integer amplitudes. We also prove that four is a lower bound. For row 92 the bound holds in every emission order and for any number of emitters, with arbitrary single-qubit operations, measurements and feed-forward. The other ten archived graphs that are equivalent to row 92 under relabelling and local complementation are also stored with five CNOTs, and each has a verified four-CNOT protocol in its archived order. The lower bound comes from a short tensor-network cut argument: networks of maximum degree three with at most one independent cycle cannot carry the entanglement of a six-qubit absolutely maximally entangled graph state. Scripts and outputs are provided.
+\end{abstract}
+
+\section{Setting}
+
+\paragraph{Model.} Emitters are qubits; photons are qubits that start in $|0\rangle$. All emitters are initially in a product state, which we may take to be $|0\rangle$ on each emitter because single-qubit unitaries are free. No initially entangled quantum resource is supplied. Each photon takes part in exactly one two-qubit operation, with one emitter, at its emission time; afterwards only single-qubit operations act on it. Emitters may undergo arbitrary single-qubit unitaries, single-qubit instruments, resets and classically controlled local operations. The only elementary gates coupling distinct emitters are CNOT and CZ gates, each counted with cost one; conjugating such a gate by single-qubit unitaries does not change its cost. Any other emitter--emitter operation must be explicitly decomposed into these elementary gates, and all constituent CNOT/CZ gates are counted. Classical feed-forward onto photons is allowed. A protocol must output the target graph state $|G\rangle=\prod_{uv\in E}CZ_{uv}|+\rangle^{\otimes 7}$ on the photons with probability one. This is the gate model of the emitter literature~\cite{LEB22,TBE25}: photons are emitted by CNOTs, emitters are measured with Pauli feed-forward (``time-reversed measurements''), and only emitter--emitter CNOTs are counted.
+
+For a vertex set $S$ write $h_G(S)=\operatorname{rank}_{\F}\Gamma[S,S^c]$ for the cut rank, where $\Gamma$ is the adjacency matrix. The Schmidt rank of $|G\rangle$ across $S|S^c$ is $2^{h_G(S)}$~\cite{HEB04}. Local complementation (LC) acts on $|G\rangle$ by local Clifford unitaries and preserves every $h_G(S)$. For a fixed emission order the minimum number of emitters is the largest cut rank of a prefix~\cite{LEB22}.
+
+\paragraph{The claim tested.} Takou, Barnes and Economou~\cite{TBE25} study the optimization of emitter protocols and report, in their Fig.~3, optimized emitter--emitter CNOT counts for 2000 random seven-photon graphs. We compare two of these counts with the exact optimum in the same gate model. Their public code~\cite{TBEcode} contains the Fig.~3 archive \texttt{2e3\_graphs\_np\_7\_prune\_off.mat} (SHA-256 \texttt{9504cf00\ldots a2a49}). For each of the 2000 graphs the archive stores the adjacency matrix, the number of emitters \texttt{ne}, a count \texttt{CNOTs} and an optimized count \texttt{CNOTs\_Opt}, together with the settings \texttt{n=7}, \texttt{prune=0}, \texttt{tryLC=1}. At the cited commit, the Fig.~3 driver loads this archive and calls \path{compare_naive_w_brute_force_specified_Adj}. The comparator passes \texttt{1:n} to both generation routines and defines \texttt{CNOTs\_Opt} as the smaller of the naive count and the count returned by the brute-force optimizer. Thus the documented emission order is $1,\ldots,7$. The seven-photon driver uses \texttt{prune=false} and \texttt{tryLC=true}; the comparator sets \texttt{LC\_Rounds=1} and \texttt{LCsTop=false}. As an independent consistency check, every stored emitter count agrees with the maximum prefix cut rank in this natural order. Our one-based row numbers refer to the stored arrays, not to the graph indices after the comparator sorts counts for plotting.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+row & edges & \texttt{ne} & \texttt{CNOTs} & \texttt{CNOTs\_Opt}\\
+\midrule
+92 & 13 15 16 24 25 26 27 34 36 37 45 57 & 3 & 7 & 5\\
+73 & 13 14 15 16 17 23 27 34 37 45 56 67 & 3 & 8 & 5\\
+\bottomrule
+\end{tabular}
+\caption{The two archived records, read from the archive by our script.}
+\end{table}
+
+\section{Results}
+
+\begin{theorem}\label{thm:main}
+Let $G_{92}$ and $G_{73}$ be the graphs of rows 92 and 73.
+\begin{enumerate}
+\item[(a)] $|G_{92}\rangle$ can be generated deterministically with three emitters, in emission order $1234567$, using four emitter--emitter CNOT/CZ gates. Every protocol in the model, with any number of emitters, any emission order and any feed-forward, uses at least four. For every graph in the labelled LC orbit of $G_{92}$, the four-gate upper bound holds in order $1234567$, and the lower bound holds in every order. These statements are covariant under relabelling: a permutation $\pi$ transfers the certified upper-bound protocol to order $\pi(1),\ldots,\pi(7)$, while the lower bound remains valid in every order.
+\item[(b)] $|G_{73}\rangle$ can be generated deterministically with three emitters, in emission order $1234567$, using four emitter--emitter CNOT/CZ gates. Every protocol that uses the order $1234567$ uses at least four.
+\end{enumerate}
+In both cases the archive stores five (Table~1), with the same number of emitters, three. The minimum of three emitters is forced: every one of the 5040 emission orders of $G_{92}$ has maximum prefix cut rank $3$, and the order $1234567$ of $G_{73}$ has prefix cut ranks $(0,1,2,3,3,2,1,0)$.
+\end{theorem}
+
+The upper bounds are in Section~\ref{sec:upper}, the lower bounds in Section~\ref{sec:lower}, and the archive comparison in Section~\ref{sec:archive}.
+
+\section{Four-CNOT protocols}\label{sec:upper}
+
+Emitters are $a,b,c$; photon $j$ is labelled $j$. Every qubit starts in $|0\rangle$. $C_{x\to y}$ denotes a CNOT, $CZ_{xy}$ a CZ, $S^\dagger=S^3$, and gates are listed in time order. Within a displayed word, gates act left to right in time; thus $S_aH_a$ means $S_a$ followed by $H_a$. ``$M_x$'' measures emitter $x$ in the $Z$ basis with outcome $m\in\{0,1\}$ and resets it to $|0\rangle$.
+
+\paragraph{Protocol A (row 92, order 1234567).}
+\begin{enumerate}
+\item Emit $1,2,3$: for $(x,j)\in\{(a,1),(b,2),(c,3)\}$ apply $H_x\,C_{x\to j}\,H_x$.
+\item Four charged gates, with the single-qubit gates around them:\\
+ (i) $CZ_{ab}$;\quad
+ (ii) $H_a,\ S_c H_c,\ CZ_{ac},\ H_a,\ H_c S^\dagger_c$;\quad
+ (iii) $H_b,\ CZ_{bc},\ H_b$;\\
+ (iv) $S_aH_a,\ S_bH_b,\ CZ_{ab},\ H_aS^\dagger_a,\ H_bS^\dagger_b$.
+\item Emit $4,5,6,7$: $H_b\,C_{b\to4}\,H_b\,H_4$; $\;C_{c\to5}$; $\;C_{a\to6}\,H_6$; $\;C_{b\to7}$.
+\item Measure: $S_aH_a\,M_a\to m_1$; $\;H_b\,M_b\to m_2$; $\;H_c\,M_c\to m_3$.
+\item Pauli correction on photons: $Z_5Z_6\cdot(Z_1Z_2Z_3)^{m_1}\,Z_7^{m_2}\,Z_5^{m_3}$.
+\end{enumerate}
+The fourth charged gate is a CZ conjugated by single-qubit Cliffords. It is equivalent to one CNOT up to single-qubit gates, as is each of the others. Protocol A for order $1234756$ is the same list with $C_{b\to7}$ moved directly after the emission of photon 4. Our verifier also accepts a different four-CNOT table for $G_{92}$ in order $1234756$, an alternative table found earlier (\path{protocols/round4_stated_row92_order1234756.txt}). In that table, feed-forward acts only on the photon just emitted, and no final correction is needed.
+
+\paragraph{Protocol B (row 73, order 1234567).}
+\begin{enumerate}
+\item Emit $1,2,3$ as in Protocol A.
+\item $H_a,\ CZ_{ab},\ H_a$;\; $S_cH_c,\ CZ_{bc},\ H_cS_c^\dagger$.
+\item Emit $4,5,6,7$: $S_bH_b\,C_{b\to4}\,H_bS_b^\dagger$; $\;S_aH_a\,C_{a\to5}\,H_aS_a^\dagger\,H_5S_5$; $\;C_{b\to6}\,H_6$; $\;H_c\,C_{c\to7}\,H_c$.
+\item $CZ_{ab}$;\; $S_bH_b\,M_b\to m_1$;\; $H_c,\ CZ_{ac},\ H_c$;\; $H_a\,M_a\to m_2$;\; $M_c\to m_3$.
+\item Pauli correction on photons: $Z_5Z_7\cdot(Z_1Z_5Z_7)^{m_1}(Z_4Z_6)^{m_2}Z_7^{m_3}$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:upper}
+For each of the $2^3$ outcome strings, Protocols A and B occur with probability exactly $1/8$. After the stated correction the photons are in exactly the target graph state and the emitters are in $|000\rangle$. In each protocol every photon is emitted once, in the order $1234567$, and exactly four gates act on two emitters.
+\end{proposition}
+
+\begin{proof}[Verification]
+\texttt{verify\_protocols.py} applies every gate to a $2^{10}$-dimensional state vector. It uses unnormalized Gaussian-integer amplitudes, with the unnormalized Hadamard $|x\rangle\mapsto|0\rangle+(-1)^x|1\rangle$. Each measurement outcome is followed exactly, including the reset. For each branch the script checks that every amplitude with an emitter in $|1\rangle$ vanishes, and that the photon amplitudes are a fixed Gaussian integer times $(-1)^{v\cdot y+q(y)}$, where $q(y)=\sum_{uv\in E}y_uy_v$ is the graph's quadratic form. It reads off $v$, and reports each branch probability exactly as its squared norm divided by $2^{n_H}$, where $n_H$ is the number of Hadamards. For the supplied protocols, all eight reported probabilities are $1/8$. It also checks that $v$ is an affine function of $(m_1,m_2,m_3)$, which gives the corrections above. Two negative controls fail as they should: Protocol A checked against $G_{73}$, and Protocol A with one charged gate deleted.
+\end{proof}
+
+The protocols were found by \texttt{search\_protocol.py}, a search over unsigned stabilizer groups that explores each branch before backtracking. Its moves are emissions (CNOT with any control axis, then any single-photon Clifford), axis measurements with reset, and charged CZs with any axes. It prunes any state in which a stabilizer supported on already emitted photons lies outside the target's group. The search is only used to find protocols; correctness rests on the exact check. An exhaustive budget-three run of the search was started as a consistency check and stopped before it finished, so it gives no information. The lower bounds rest only on Section~\ref{sec:lower}.
+
+\section{Lower bounds}\label{sec:lower}
+
+\begin{lemma}[cut facts, computed exactly]\label{lem:cuts}
+(i) In $G_{92}$ the triples of cut rank below $3$ are exactly the five triples containing $\{4,7\}$, which have rank $2$. Photons $4$ and $7$ are non-adjacent twins, with $h(\{4,7\})=1$; every other pair has rank $2$. (ii) $G_{92}-7$ has cut rank $1$, $2$ and $3$ on every set of size $1$, $2$ and $3$ respectively, so $|G_{92}-7\rangle$ is an absolutely maximally entangled six-qubit state. Moreover $\langle0|_7|G_{92}\rangle=2^{-1/2}|G_{92}-7\rangle$. (iii) In $G_{73}$ every pair has cut rank $2$, $h(\{1,2,3\})=3$, and every cyclic arrangement of the seven photons (720 of them) contains three consecutive photons with cut rank $3$.
+\end{lemma}
+
+\begin{lemma}[network bound]\label{lem:network}
+Fix a protocol in the model and one measurement branch of nonzero probability. Contract the protocol into a tensor network. Each emitter is a line of tensors along time. A charged gate becomes two tensors joined by a bond of dimension $2$, using its operator Schmidt decomposition $\sum_{k=1}^{2}A_k\otimes B_k$. An emission becomes a tensor with an incoming and an outgoing emitter bond and one photon leg; the photon's input $|0\rangle$, its later single-qubit gates and its feed-forward are absorbed into that leg. Measurement and reset Kraus operators, and the final projection of the emitters, are single-site tensors, and rank-one ones cut the line. In this network every bond has dimension at most $2$ and every vertex has degree at most $3$. For any set $A$ of photons, the Schmidt rank of the output across $A|A^c$ is at most $2^{c}$, where $c$ is the number of bonds in any bond cut that separates the legs in $A$ from those in $A^c$.
+\end{lemma}
+
+\begin{proof}
+Refine each local instrument into individual Kraus outcomes and include all prescribed feed-forward operations. Choose a nonzero refined branch. Since the final photon state is pure, the joint state in this branch factors into the target photon state and an emitter state. Choose a product-basis projection of the emitters having nonzero overlap with that emitter state. This introduces no charged gates and leaves a nonzero scalar multiple of the target photon state. The resulting branch is used only to obtain necessary tensor-network rank bounds.
+
+The degree bound follows from the list of tensors. The rank bound is the usual one: contract each side of the cut separately, so that the amplitude matrix factors through the cut bonds.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:main}]
+\emph{Row 92.} Suppose some protocol uses $t\le 3$ charged gates. Fix a branch of nonzero probability. The photon output is $U|G_{92}\rangle$ with $U$ a product of single-photon unitaries, the branch correction. Contract photon $7$ with the vector $U_7|0\rangle$. By Lemma~\ref{lem:cuts}(ii) this leaves a nonzero six-photon state that is locally equivalent to $|G_{92}-7\rangle$. It has Schmidt rank $2$, $4$, $8$ across every cut with $1$, $2$, $3$ photons on the small side. The network keeps the properties in Lemma~\ref{lem:network}, since photon $7$'s emission tensor now has degree $2$.
+
+Every bipartition of the six photons is entangled, so all six legs lie in one connected component $K$. A \emph{segment} is a maximal piece of an emitter line between rank-one cuts. Consider the moment just after the third of the six photons is emitted, in any order, and cut every emitter bond at that time. This separates those three photons from the other three. Only bonds of $K$ matter, and each emitter line is cut once. Rank $8$ therefore forces at least three segments of $K$ to be alive at that moment. Contract each segment of $K$ to a point. The result is a connected multigraph with $s\ge3$ vertices and at most $t\le3$ edges, which are the charged bonds. Its cycle rank is at most $t-s+1\le1$. Contracting paths does not change the cycle rank, so $K$ itself has at most one independent cycle.
+
+Represent each photon leg by an edge ending at a distinct labelled leaf. Repeatedly remove unlabelled degree-one vertices, absorbing their tensors into their neighbours, and suppress every unlabelled degree-two vertex, including any such vertex originating from an emission tensor. These operations preserve a tensor-network representation of the state with bond dimensions at most two and do not increase the cycle rank. The resulting connected network $R$ has six labelled leaves and every unlabelled vertex has degree three. It is a tree or is unicyclic; parallel edges and self-loops are allowed.
+
+If $R$ is a tree, take an internal vertex farthest from a fixed leaf. Its two other neighbours are leaves, and one bond separates these two leaves from the other four. That gives Schmidt rank at most $2$, but it must be $4$.
+
+If $R$ has one cycle, each cycle vertex carries exactly one hanging tree, by degree $3$. A hanging tree with at least two leaves contains such a pair, again separable by one bond. So every hanging tree is a single leaf, the cycle has length six, and the leaves sit around it in cyclic order. Three consecutive leaves are separated from the rest by two cycle bonds, giving Schmidt rank at most $4$, but it must be $8$.
+
+Both cases are impossible, so $t\ge4$. The argument never used the emission order or the number of emitters. For a graph in the labelled LC orbit, or a relabelling of one, the output is $V|G_{92}\rangle$ up to renaming the photons, with $V$ a product of single-photon unitaries; the proof above already allows an arbitrary such product, so it applies unchanged with photon $\pi(7)$ projected.
+
+\emph{Row 73, order $1234567$.} Now use all seven photons. By Lemma~\ref{lem:cuts}(iii), $h(\{1,2,3\})=3$, so the time cut after photon $3$ forces three live segments. As before, $t\le3$ gives at most one cycle. Every pair has rank $2$, which rules out a tree and any hanging tree with two leaves. The only case left is seven leaves on a cycle, and then some three consecutive leaves have rank $3$ but are separated by two bonds. So $t\ge4$.
+\end{proof}
+
+\begin{remark}
+The degree-$3$ property matters in the unicyclic case. Without it, a cycle vertex could carry several leaves, and then the cut conditions alone would not give a contradiction: four leaves on one vertex and two on another of a two-cycle satisfy all of them. For row 92 we project a photon because in $G_{92}$ itself the twin pair $\{4,7\}$ has cut rank $1$, while every other pair has rank $2$. A cherry or a two-leaf hanging tree formed by photons 4 and 7 would then not be excluded. More generally, the argument applies whenever a nonzero local projection of one photon produces an AME$_6$ state, up to local unitaries. In $G_{92}$, projecting photon $4$ or photon $7$ onto $|0\rangle$ gives an AME$_6$ state. No nonzero local projection of any other single photon can give an AME$_6$ state, because the Schmidt rank across the surviving pair $\{4,7\}$ and the other photons is at most $2$. We use the projection $\langle0|_7$.
+\end{remark}
+
+\section{Comparison with the archive}\label{sec:archive}
+
+We read the archive with \texttt{scipy.io.loadmat} and recompute its classes ourselves (\path{cuts_and_archive.py}). The labelled LC orbit of $G_{92}$ has 528 graphs. Up to relabelling it meets the archive in eleven rows: 92, 174, 179, 299, 379, 875, 1073, 1589, 1908, 1917, 1988. All eleven are stored with $\texttt{ne}=3$ and $\texttt{CNOTs\_Opt}=5$. For each of these rows, in its own archived order $1234567$, the search found a four-CNOT protocol with three emitters, and the exact verifier accepted it (files \path{protocols/class92_row*.txt}). Combining the verified protocols with Theorem~\ref{thm:main}(a), four is optimal for each of these eleven records in its own archived order $1234567$. The four-gate lower bound remains valid in every order. The eleven records belong to one equivalence class under local Clifford operations and vertex relabelling; each stored labelling has been checked directly. In each of them the stored optimized count is one gate above the optimum.
+
+Row 73 is isomorphic to rows 46, 109, 953, 1199 and 1914. The archive stores four for rows 46, 109 and 953, and five for rows 1199 and 1914. The excess for row 73 is therefore specific to the emission order: in some orders the archived run reaches four. Allowing local complementation as well, the class of row 73 meets the archive in 114 rows: 58 stored with four and 56 with five. We do not claim a lower bound of four for those other rows, since their orders differ.
+
+\section{Scope and significance}
+
+We did not run the authors' MATLAB code, and the archive stores counts but no gate lists. The comparison is between the archived numbers and the exact optimum in the same model, with the same emitter count and the same emission order. Under the reading of \texttt{CNOTs\_Opt} in Section~1, the optimizer configuration used for Fig.~3 returns five CNOTs on eleven LC-equivalent seven-photon targets whose optimum is four. In the same configuration it also returns five for row 73, in an order whose optimum is four. These examples establish that the counts recorded for the specified Fig.~3 configuration are not globally minimal in this gate model. They do not determine whether different settings or methods in the optimizer family attain four on these targets.
+
+The result is a finite counterexample with a gap of one gate. It does not show that the gap grows with size. Its main value is as a test case for emitter compilers: the four-CNOT protocols are explicit, and a simple lower-bound argument (Lemma~\ref{lem:network} with cut conditions of AME type) proves an order-independent four-gate lower bound for row 92 and its equivalence class, and certifies optimality of the listed archived-order protocols.
+
+\section*{Data and code}
+The folder \texttt{anc/} contains the library \path{emitter_lib.py}, the scripts \path{search_protocol.py}, \path{verify_protocols.py} and \path{cuts_and_archive.py}, the protocol files, the outputs, \path{run_all.sh} and \path{SHA256SUMS}. The archive itself is the authors' file~\cite{TBEcode} and is not redistributed with this note; our scripts only read it as data.
+
+\section*{Acknowledgements}
+The graphs, archived counts and optimizer are due to E.~Takou, E.~Barnes and S.~E.~Economou~\cite{TBE25,TBEcode}. The minimum-emitter theorem used throughout is from~\cite{LEB22}.
+
+\section*{AI-use statement}
+This note was prepared with substantial help from AI tools. Earlier exploratory rounds run with OpenAI Codex (GPT-6.2) pointed to archive rows 73 and 92 and proposed the shape of the lower-bound argument. Those rounds were checked only by another AI model (gpt-6.2-sol), and the last of them was not checked at all. For this note, Anthropic Claude Code (Claude Opus 5.5) wrote new verification and search code from scratch, ran all computations offline, re-derived the lower bound (making the degree-three step explicit), and drafted the text. OpenAI ChatGPT (GPT-6 Pro) assisted with referee reports and literature checks, and DeepSeek applied agreed referee edits. There has been no human peer review. The bibliographic information and the statements attributed to the cited works have been checked against the public sources identified in the references. The author takes responsibility for the final text, proofs, computations and citations.
+
+\begin{thebibliography}{9}
+\bibitem{TBE25} E.~Takou, E.~Barnes and S.~E.~Economou. Optimization complexity and resource minimization of emitter-based photonic graph state generation protocols. \emph{npj Quantum Information} \textbf{11}, 108 (2025); arXiv:2407.15777. \url{https://doi.org/10.1038/s41534-025-01056-3}.
+\bibitem{TBEcode} E.~Takou. \texttt{Optimal\_Generation\_Photonic\_Graphs\_Public}, GitHub repository, owner \texttt{eva-takou}, commit \texttt{1ae23f5a05b36eb30b91caf6ddecdd74df29946c}, file \path{Sims/Sims_Of_Paper/Fig3/2e3_graphs_np_7_prune_off.mat}. \url{https://github.com/eva-takou/Optimal_Generation_Photonic_Graphs_Public/tree/1ae23f5a05b36eb30b91caf6ddecdd74df29946c}.
+\bibitem{LEB22} B.~Li, S.~E.~Economou and E.~Barnes. Photonic resource state generation from a minimal number of quantum emitters. \emph{npj Quantum Information} \textbf{8}, 11 (2022). \url{https://doi.org/10.1038/s41534-022-00522-6}.
+\bibitem{HEB04} M.~Hein, J.~Eisert and H.~J.~Briegel. Multiparty entanglement in graph states. \emph{Phys. Rev. A} \textbf{69}, 062311 (2004). \url{https://doi.org/10.1103/PhysRevA.69.062311}.
+\end{thebibliography}
+\end{document}

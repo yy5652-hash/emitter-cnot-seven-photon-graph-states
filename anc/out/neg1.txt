@@ -1,0 +1,12 @@
+== protocols/row92_order1234567.txt
+   emission order 1234567; charged emitter-emitter gates: 4; measurements: 3; Hadamards: 23
+   branch 000: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 001: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 010: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 011: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 100: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 101: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 110: probability 1/8; photons = Z[?] |G>  FAIL
+   branch 111: probability 1/8; photons = Z[?] |G>  FAIL
+   total probability of verified branches: 1
+   VERDICT: FAILED
